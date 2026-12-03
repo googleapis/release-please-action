@@ -3,6 +3,7 @@ on:
     branches:
       - main
   workflow_dispatch:
+permissions: {}
 name: release-please
 env:
   ACTION_NAME: release-please-action
