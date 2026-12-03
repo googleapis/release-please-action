@@ -22,7 +22,7 @@ jobs:
     - name: build
       run: npm run build
     - name: Create PR with dist
-      uses: googleapis/code-suggester@v4
+      uses: googleapis/code-suggester@140a8b84129562cc5d4e1cd146d638d629a35fd1
       with:
         command: pr
         upstream_repo: release-please-action
