@@ -3,15 +3,14 @@ on:
     branches:
       - main
   workflow_dispatch:
-permissions:
-  contents: write
-  pull-requests: write
 name: release-please
 env:
   ACTION_NAME: release-please-action
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -40,6 +39,9 @@ jobs:
   release-please-release:
     runs-on: ubuntu-latest
     needs: [build]
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: googleapis/release-please-action@0b6b3fc0186a2f7118bfd88fab9ea481e1839504
         id: release
