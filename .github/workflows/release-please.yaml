@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build]
     steps:
-      - uses: googleapis/release-please-action@main
+      - uses: googleapis/release-please-action@0b6b3fc0186a2f7118bfd88fab9ea481e1839504
         id: release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
