@@ -3,18 +3,18 @@ on:
     branches:
       - main
   workflow_dispatch:
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 name: release-please
 env:
   ACTION_NAME: release-please-action
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: 20
     - name: install
@@ -22,7 +22,7 @@ jobs:
     - name: build
       run: npm run build
     - name: Create PR with dist
-      uses: googleapis/code-suggester@v4
+      uses: googleapis/code-suggester@140a8b84129562cc5d4e1cd146d638d629a35fd1
       with:
         command: pr
         upstream_repo: release-please-action
@@ -40,28 +40,34 @@ jobs:
   release-please-release:
     runs-on: ubuntu-latest
     needs: [build]
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: googleapis/release-please-action@main
+      - uses: googleapis/release-please-action@0b6b3fc0186a2f7118bfd88fab9ea481e1839504
         id: release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           release-type: node
           skip-github-pull-request: true
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: tag major and minor versions
+        if: ${{ steps.release.outputs.release_created }}
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git remote add gh-token "https://${{ secrets.GITHUB_TOKEN}}@github.com/googleapis/release-please-action.git"
-          git tag -d v${{ steps.release.outputs.major }} || true
-          git tag -d v${{ steps.release.outputs.major }}.${{ steps.release.outputs.minor }} || true
-          git push origin :v${{ steps.release.outputs.major }} || true
-          git push origin :v${{ steps.release.outputs.major }}.${{ steps.release.outputs.minor }} || true
-          git tag -a v${{ steps.release.outputs.major }} -m "Release v${{ steps.release.outputs.major }}"
-          git tag -a v${{ steps.release.outputs.major }}.${{ steps.release.outputs.minor }} -m "Release v${{ steps.release.outputs.major }}.${{ steps.release.outputs.minor }}"
-          git push origin v${{ steps.release.outputs.major }}
-          git push origin v${{ steps.release.outputs.major }}.${{ steps.release.outputs.minor }}
-        if: ${{ steps.release.outputs.release_created }}
+          git tag -d "v${MAJOR}" || true
+          git tag -d "v${MAJOR}.${MINOR}" || true
+          git push origin ":v${MAJOR}" || true
+          git push origin ":v${MAJOR}.${MINOR}" || true
+          git tag -a "v${MAJOR}" -m "Release v${MAJOR}"
+          git tag -a "v${MAJOR}.${MINOR}" -m "Release v${MAJOR}.${MINOR}"
+          git push origin "v${MAJOR}"
+          git push origin "v${MAJOR}.${MINOR}"
+        env:
+          MAJOR: ${{ steps.release.outputs.major }}
+          MINOR: ${{ steps.release.outputs.minor }}
   release-please-pr:
     runs-on: ubuntu-latest
     needs:
@@ -69,7 +75,7 @@ jobs:
       - release-please-release
     steps:
       - id: release-pr
-        uses: googleapis/release-please-action@main
+        uses: googleapis/release-please-action@0b6b3fc0186a2f7118bfd88fab9ea481e1839504
         with:
           token: ${{ secrets.YOSHI_CODE_BOT_TOKEN }}
           release-type: node
