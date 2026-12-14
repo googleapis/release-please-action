@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.3](https://github.com/googleapis/release-please-action/compare/v5.0.2...v5.0.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* build dist ([#1235](https://github.com/googleapis/release-please-action/issues/1235)) ([a43de82](https://github.com/googleapis/release-please-action/commit/a43de82c9a7536a4b9afdd52ae6d494da68705e8))
+
 ## [5.0.2](https://github.com/googleapis/release-please-action/compare/v5.0.1...v5.0.2) (2026-12-09)
 
 
