@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.4](https://github.com/googleapis/release-please-action/compare/v5.0.3...v5.0.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* bump release-please from 17.12.0 to 17.13.1 ([#1240](https://github.com/googleapis/release-please-action/issues/1240)) ([fb8bace](https://github.com/googleapis/release-please-action/commit/fb8bace8fcd5beafb16e7b782f033f8262222e42))
+
 ## [5.0.3](https://github.com/googleapis/release-please-action/compare/v5.0.2...v5.0.3) (2026-12-11)
 
 
